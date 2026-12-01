@@ -97,3 +97,22 @@ AI Assistant, AI navigation, AI page, AI entry points and AI API routes are remo
 
 
 ## TAAMEN is now maintained under the official TAAMEN GitHub organization.
+
+
+
+## License
+
+The TAAMEN software source code is licensed
+under the Apache License, Version 2.0.
+
+See the [LICENSE](./LICENSE) file for details.
+
+The TAAMEN name, logo, brand identity, and
+trademarks are not licensed under Apache-2.0.
+
+Third-party assets and components remain
+subject to their respective licenses.
+
+Private data, personal information, and
+historical user records are excluded from
+the open-source distribution.
