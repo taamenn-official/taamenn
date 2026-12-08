@@ -1,51 +1,127 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "taamenn",
-  "compatibility_date": "2026-09-16",
+  "name": "taamen",
   "main": "./worker/index.js",
+  "compatibility_date": "2026-09-16",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Keep Dashboard-managed plain-text variables on deploy.
+  // Cloudflare Secrets are not deleted by normal Wrangler deploys.
+  "keep_vars": true,
+
+  // Preserve the existing Worker exposure settings.
+  "workers_dev": true,
+  "preview_urls": true,
+  "usage_model": "standard",
+
   "assets": {
-    // Vite + @cloudflare/vite-plugin client outDir (see dist/client after npm run build).
-    // Required by wrangler CLI (`wrangler dev --remote`); the Vite plugin rewrites this
-    // to `../client` relative to dist/taamenn/ for vite preview / plugin deploy.
     "directory": "dist/client",
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  // Confirmed existing Cloudflare KV namespace. Do not create another one.
-  // Worker keys remain `data` (historical/operator document) and `sessions`.
+
+  // Existing production resources. The legacy app uses KV; the other bindings
+  // are retained so this rollback does not detach resources prepared for 2.1.
   "kv_namespaces": [
     {
       "binding": "TAAMEN_KV",
       "id": "7698f62403814e81b6f2ca13a8eb9cbc"
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "TAAMEN_DB",
+      "database_name": "taamen-production",
+      "database_id": "fad040e7-f9d1-474e-a944-d9f0caecdc24"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "TAAMEN_ASSETS",
+      "bucket_name": "taamen-assets-production"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AI_QUOTA",
+        "class_name": "AiDailyQuota"
+      }
+    ]
+  },
+
+  // This is the already-applied SQLite Durable Object migration from production.
+  // Keep the same tag and class; do not create a new namespace or delete old data.
+  "migrations": [
+    {
+      "tag": "v11-ai-quota-v1",
+      "new_sqlite_classes": ["AiDailyQuota"]
+    }
+  ],
+
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+
   "vars": {
     "EMAILJS_SERVICE_ID": "service_13mkb9h",
     "EMAILJS_CONTACT_TEMPLATE_ID": "template_jsugxta",
     "EMAILJS_AUTOREPLY_TEMPLATE_ID": "template_4pj4xlm",
     "EMAILJS_PUBLIC_KEY": "7xyuge5ZLIgBevcbL",
     "EMAILJS_ORIGIN": "https://taamenn.com",
-    // Top-level is local Worker preview / default `vite build`. NODE_ENV is unset
-    // here so backend/src/config.mjs defaults to "development".
     "REQUIRE_HTTPS": "false",
     "TRUST_PROXY": "true",
     "CORS_ORIGIN": "",
     "TAAMEN_SEED_EXAMPLE": "false"
   },
-  // Cloudflare Vite plugin: select this environment at *build* time with
-  // CLOUDFLARE_ENV=production (not wrangler --env after a default build).
-  // vars and kv_namespaces are non-inheritable and must be repeated.
-  // name stays "taamenn" so production is not a second Worker (taamenn-production).
-  // Do not add routes here; do not attach taamenn.com in this change.
+
   "env": {
     "production": {
-      "name": "taamenn",
+      // Explicitly keep the existing production Worker name.
+      "name": "taamen",
+
       "kv_namespaces": [
         {
           "binding": "TAAMEN_KV",
           "id": "7698f62403814e81b6f2ca13a8eb9cbc"
         }
       ],
+      "d1_databases": [
+        {
+          "binding": "TAAMEN_DB",
+          "database_name": "taamen-production",
+          "database_id": "fad040e7-f9d1-474e-a944-d9f0caecdc24"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "TAAMEN_ASSETS",
+          "bucket_name": "taamen-assets-production"
+        }
+      ],
+      "ai": {
+        "binding": "AI"
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "AI_QUOTA",
+            "class_name": "AiDailyQuota"
+          }
+        ]
+      },
+      "migrations": [
+        {
+          "tag": "v11-ai-quota-v1",
+          "new_sqlite_classes": ["AiDailyQuota"]
+        }
+      ],
+      "triggers": {
+        "crons": ["*/5 * * * *"]
+      },
       "vars": {
         "EMAILJS_SERVICE_ID": "service_13mkb9h",
         "EMAILJS_CONTACT_TEMPLATE_ID": "template_jsugxta",
