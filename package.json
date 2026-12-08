@@ -1,0 +1,39 @@
+{
+  "name": "taamen-2",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:production": "tsc -b && cross-env CLOUDFLARE_ENV=production vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "backend": "npm --prefix backend run dev",
+    "qa:final": "node scripts/qa-final.mjs",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "node --test --experimental-strip-types \"src/**/*.test.ts\"",
+    "test": "node scripts/qa-final.mjs && npm run test:backend && npm run test:frontend",
+    "kv:prepare": "node scripts/prepare-kv-data.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@vitejs/plugin-react": "6.1.1",
+    "gsap": "^3.15.0",
+    "html2canvas": "^1.4.1",
+    "lucide-react": "1.42.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "7.0.2",
+    "vite": "8.2.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.29.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.5.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "cross-env": "^10.1.0",
+    "wrangler": "^4.118.0"
+  }
+}

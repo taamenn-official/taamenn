@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "members": [
+    {
+      "id": "member-omar",
+      "username": "omar",
+      "displayName": "عمر ابوزينة",
+      "arabicName": "عمر ابوزينة",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#E9772",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-hani",
+      "username": "hani",
+      "displayName": "هاني كرامة",
+      "arabicName": "هاني كرامة",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#223G5",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-kareem",
+      "username": "kareem",
+      "displayName": "كريم الدويك",
+      "arabicName": "كريم الدويك",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#13F4",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-mohammad-ali",
+      "username": "mohammad-ali",
+      "displayName": "محمد الجعبري",
+      "arabicName": "محمد الجعبري",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#93D07",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-moamen",
+      "username": "moamen",
+      "displayName": "مؤمن كرامة",
+      "arabicName": "مؤمن كرامة",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#03651",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-ibrahim",
+      "username": "ibrahim",
+      "displayName": "ابراهيم كرامة",
+      "arabicName": "ابراهيم كرامة",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#C7E7E",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-arqam",
+      "username": "arqam",
+      "displayName": "ارقم ابوزينة",
+      "arabicName": "ارقم ابوزينة",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#B67E6",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-moayad",
+      "username": "moayad",
+      "displayName": "مؤيد القواسمة",
+      "arabicName": "مؤيد القواسمة",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#3C885",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-khodr",
+      "username": "khodr",
+      "displayName": "خضر مسك",
+      "arabicName": "خضر مسك",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#7A2D1",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-abu-zughair",
+      "username": "abu-zughair",
+      "displayName": "محمد زغير",
+      "arabicName": "محمد زغير",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#D83F2",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-muhammad",
+      "username": "muhammad",
+      "displayName": "محمد ناصر الدين",
+      "arabicName": "محمد ناصر الدين",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#91B6D",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "member-sanqurt",
+      "username": "sanqurt",
+      "displayName": "محمد سنقرط",
+      "arabicName": "محمد سنقرط",
+      "role": "FEATURED_MEMBER",
+      "active": true,
+      "memberCode": "user#E52A9",
+      "createdAt": 1700000000000
+    }
+  ],
+  "players": [
+    {
+      "id": "player-dev-1",
+      "displayName": "Sample Player One",
+      "role": "Player",
+      "preferredPosition": "ST",
+      "currentStatus": "active",
+      "legacyStats": {
+        "appearances": 4,
+        "wins": 2,
+        "losses": 1,
+        "draws": 1,
+        "goals": 5,
+        "assists": 2,
+        "saves": 0,
+        "averageRating": 7.4
+      }
+    },
+    {
+      "id": "player-dev-2",
+      "displayName": "Sample Player Two",
+      "role": "Player",
+      "preferredPosition": "GK",
+      "currentStatus": "active",
+      "legacyStats": {
+        "appearances": 4,
+        "wins": 1,
+        "losses": 2,
+        "draws": 1,
+        "goals": 0,
+        "assists": 0,
+        "saves": 11,
+        "averageRating": 6.9
+      }
+    }
+  ],
+  "matches": [
+    {
+      "id": "DEV-001",
+      "type": "normal",
+      "team1": "Sample Team A",
+      "team2": "Sample Team B",
+      "score1": 3,
+      "score2": 2,
+      "status": "ARCHIVED",
+      "dateLabel": "01/02/2026",
+      "dateKey": 20260201,
+      "dateISO": "2026-02-01",
+      "story": "Development fixture record. Not real TAAMEN data.",
+      "source": "legacy-taamenn",
+      "visibility": "PRIVATE"
+    },
+    {
+      "id": "DEV-002",
+      "type": "friendly",
+      "team1": "Sample Team C",
+      "team2": "Sample Team A",
+      "score1": 1,
+      "score2": 1,
+      "status": "ARCHIVED",
+      "dateLabel": "08/02/2026",
+      "dateKey": 20260208,
+      "dateISO": "2026-02-08",
+      "story": "Development fixture record. Not real TAAMEN data.",
+      "source": "legacy-taamenn",
+      "visibility": "PRIVATE"
+    }
+  ],
+  "notifications": [],
+  "performance": [],
+  "invitations": [],
+  "audit": [],
+  "tacticalPlan": null
+}

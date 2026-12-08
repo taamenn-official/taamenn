@@ -1,0 +1,50 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Operator runtime data: members, password hashes, recognition codes, local matches.
+# Never commit. Use backend/data.example.json for development.
+backend/data.json
+backend/data.json.tmp
+backend/data.json.corrupt-*
+
+# Canonical historical snapshot is tracked: backend/legacy-private-matches.json
+
+# Server-side session store (hashed tokens).
+backend/sessions.json
+backend/sessions.json.tmp
+backend/sessions.json.corrupt-*
+
+# Validated KV export produced by `npm run kv:prepare`. Never commit operator data.
+backend/kv-data.json
+backend/kv-data.json.tmp
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Cloudflare Wrangler / Vite plugin local state
+.wrangler
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
